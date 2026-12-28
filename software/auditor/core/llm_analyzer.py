@@ -8,7 +8,7 @@ class LocalLLMAnalyzer:
         self.base_url = base_url or os.getenv("OLLAMA_HOST") or self._detect_url()
 
     def _detect_url(self) -> str:
-        for url in ("http://127.0.0.1:11434", "http://172.17.0.1:11434"):
+        for url in ("http://127.0.0.1:11434", "http://172.17.0.1:11434", "http://docker.internal"):
             try:
                 if requests.get(f"{url}/api/tags", timeout=1).status_code == 200:
                     return url

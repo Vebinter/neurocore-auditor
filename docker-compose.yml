@@ -1,0 +1,11 @@
+services:
+  neurocore-auditor:
+    build: .
+    container_name: neurocore-auditor-api
+    ports:
+      - "127.0.0.1:8090:8000"
+    environment:
+      - OLLAMA_HOST=http://docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
