@@ -1,14 +1,25 @@
+import os
 import requests
-from software.auditor.core.scanner import Finding
+from software.auditor.core.models import Finding
 
 class LocalLLMAnalyzer:
-    def __init__(self, model: str = "qwen2.5-coder:1.5b", base_url: str = "http://172.17.0.1:11434"):
+    def __init__(self, model: str = "qwen2.5-coder:1.5b", base_url: str | None = None):
         self.model = model
-        self.base_url = base_url
+        self.base_url = base_url or os.getenv("OLLAMA_HOST") or self._detect_url()
+
+    def _detect_url(self) -> str:
+        for url in ("http://127.0.0.1:11434", "http://172.17.0.1:11434"):
+            try:
+                if requests.get(f"{url}/api/tags", timeout=1).status_code == 200:
+                    return url
+            except Exception:
+                continue
+        return "http://127.0.0.1:11434"
 
     def is_available(self) -> bool:
         try:
-            return requests.get(f"{self.base_url}/api/tags", timeout=2).status_code == 200
+            r = requests.get(f"{self.base_url}/api/tags", timeout=2)
+            return r.status_code == 200 and any(m.get("name", "").startswith(self.model) for m in r.json().get("models", []))
         except Exception:
             return False
 
@@ -19,8 +30,8 @@ class LocalLLMAnalyzer:
             f"Правило: [{finding.rule_id}] {finding.rule_name} ({finding.severity})\n"
             f"Код: `{finding.snippet}`\n\n"
             f"Ответь кратко на русском языке (3 пункта):\n"
-            f"1. Вердикт (реальная угроза или тест/заглушка)\n"
-            f"2. Риск для бизнеса\n"
+            f"1. Вердикт (реальная угроза или тестовая заглушка)\n"
+            f"2. Риск для компании\n"
             f"3. Безопасное исправление (1-2 строки)."
         )
         try:

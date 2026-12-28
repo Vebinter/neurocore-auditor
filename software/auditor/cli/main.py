@@ -9,7 +9,7 @@ from rich.table import Table
 from software.auditor.core.secret_scanner import SecretScanner
 from software.auditor.core.config_auditor import DockerfileAuditor, NginxAuditor
 from software.auditor.core.llm_analyzer import LocalLLMAnalyzer
-from software.auditor.core.scanner import Finding
+from software.auditor.core.models import Finding
 from software.auditor.core.python_ast_auditor import audit_python_file
 
 console = Console()
@@ -135,7 +135,7 @@ def main():
     if args.no_ai:
         return
 
-    llm = LocalLLMAnalyzer(base_url="http://172.17.0.1:11434")
+    llm = LocalLLMAnalyzer()
     if not llm.is_available():
         console.print("[red]Ollama недоступна на 172.17.0.1:11434[/red]")
         return

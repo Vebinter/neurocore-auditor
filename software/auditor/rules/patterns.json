@@ -70,6 +70,13 @@
       "pattern": "eyJ[a-zA-Z0-9-_]+\\.[a-zA-Z0-9-_]+\\.[a-zA-Z0-9-_]+",
       "severity": "medium",
       "description": "JSON Web Token"
+    },
+    {
+      "id": "generic-secret-assign",
+      "name": "Hardcoded Password or Secret",
+      "pattern": "(?i)\\b(password|passwd|pwd|secret|api_key|apikey|access_token)\\b\\s*=\\s*['\\\"][^'\\\"\\s]{6,}['\\\"]",
+      "severity": "high",
+      "description": "Обнаружен жестко заданный пароль или секретный ключ в коде"
     }
   ],
   "file_extensions": [
