@@ -10,6 +10,7 @@ from software.auditor.core.secret_scanner import SecretScanner
 from software.auditor.core.config_auditor import DockerfileAuditor, NginxAuditor
 from software.auditor.core.llm_analyzer import LocalLLMAnalyzer
 from software.auditor.core.scanner import Finding
+from software.auditor.core.python_ast_auditor import audit_python_file
 
 console = Console()
 
@@ -71,6 +72,19 @@ def collect_findings(target_path: str) -> list[Finding]:
                         snippet=n.line_content.strip()[:200],
                         category="nginx"
                     ))
+
+        # 4. AST-анализ уязвимостей Python-кода
+        if name.endswith(".py"):
+            for py_item in audit_python_file(fp_str):
+                unified.append(Finding(
+                    rule_id=py_item.rule_id,
+                    rule_name=py_item.rule_name,
+                    severity=py_item.severity,
+                    file_path=py_item.file_path,
+                    line_num=py_item.line_num,
+                    snippet=py_item.snippet,
+                    category="python-sast"
+                ))
 
     return unified
 

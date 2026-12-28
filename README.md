@@ -23,7 +23,7 @@ NeuroCore Auditor — это коробочное решение для лока
 
 ```bash
 # Клонируем репозиторий
-git clone https://github.com/YOUR_USERNAME/neurocore-auditor.git
+git clone https://github.com/Vebinter/neurocore-auditor.git
 cd neurocore-auditor
 
 # Создаём виртуальное окружение
