@@ -137,7 +137,7 @@ def main():
 
     llm = LocalLLMAnalyzer()
     if not llm.is_available():
-        console.print("[red]Ollama недоступна на 172.17.0.1:11434[/red]")
+        console.print("[red]Ollama недоступна на 127.0.0.1:11434[/red]")
         return
 
     # Сортируем по критичности, чтобы ИИ в первую очередь разобрал самые опасные

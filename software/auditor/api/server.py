@@ -28,7 +28,7 @@ class FindingResponse(BaseModel):
 
 @app.get("/health")
 def health_check():
-    llm = LocalLLMAnalyzer(base_url="http://172.17.0.1:11434")
+    llm = LocalLLMAnalyzer(base_url="http://127.0.0.1:11434")
     return {"status": "ok", "ollama_connected": llm.is_available()}
 
 @app.post("/api/v1/scan", response_model=List[FindingResponse])
@@ -40,7 +40,7 @@ def scan_snippet(req: ScanRequest):
             f.write(req.content)
 
         findings = collect_findings(target_file)
-        llm = LocalLLMAnalyzer(base_url="http://172.17.0.1:11434") if req.use_ai else None
+        llm = LocalLLMAnalyzer(base_url="http://127.0.0.1:11434") if req.use_ai else None
 
         results: List[FindingResponse] = []
         for idx, item in enumerate(findings):
