@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "patterns": [
+    {
+      "id": "aws-access-key",
+      "name": "AWS Access Key ID",
+      "pattern": "(AKIA[0-9A-Z]{16})",
+      "severity": "critical",
+      "description": "AWS Access Key может привести к компрометации облачной инфраструктуры"
+    },
+    {
+      "id": "aws-secret-key",
+      "name": "AWS Secret Access Key",
+      "pattern": "(?i)aws.{0,20}['\\\"]?[0-9a-zA-Z/+]{40}['\\\"]?",
+      "severity": "critical",
+      "description": "AWS Secret Key"
+    },
+    {
+      "id": "github-token",
+      "name": "GitHub Token",
+      "pattern": "(ghp_|gho_|ghu_|ghs_|ghr_)[a-zA-Z0-9]{36,255}",
+      "severity": "critical",
+      "description": "GitHub Personal Access Token"
+    },
+    {
+      "id": "gitlab-token",
+      "name": "GitLab Token",
+      "pattern": "glpat-[a-zA-Z0-9\\-]{20,}",
+      "severity": "critical",
+      "description": "GitLab Personal Access Token"
+    },
+    {
+      "id": "generic-api-key",
+      "name": "Generic API Key",
+      "pattern": "(?i)(api[_-]?key|apikey)['\"\\s:=]+['\"]?([a-zA-Z0-9]{32,})['\"]?",
+      "severity": "high",
+      "description": "Возможный API ключ"
+    },
+    {
+      "id": "private-key",
+      "name": "Private Key",
+      "pattern": "-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----",
+      "severity": "critical",
+      "description": "Приватный ключ"
+    },
+    {
+      "id": "password-in-url",
+      "name": "Password in URL",
+      "pattern": "[a-zA-Z]{3,10}://[^/\\s:@]{3,20}:[^/\\s:@]{3,20}@.{1,100}",
+      "severity": "high",
+      "description": "Пароль в URL"
+    },
+    {
+      "id": "telegram-token",
+      "name": "Telegram Bot Token",
+      "pattern": "[0-9]{8,10}:[a-zA-Z0-9_-]{35}",
+      "severity": "high",
+      "description": "Telegram Bot Token"
+    },
+    {
+      "id": "slack-token",
+      "name": "Slack Token",
+      "pattern": "xox[baprs]-[0-9]{10,13}-[0-9]{10,13}[a-zA-Z0-9-]*",
+      "severity": "high",
+      "description": "Slack Token"
+    },
+    {
+      "id": "jwt-token",
+      "name": "JWT Token",
+      "pattern": "eyJ[a-zA-Z0-9-_]+\\.[a-zA-Z0-9-_]+\\.[a-zA-Z0-9-_]+",
+      "severity": "medium",
+      "description": "JSON Web Token"
+    }
+  ],
+  "file_extensions": [
+    ".py",
+    ".js",
+    ".ts",
+    ".go",
+    ".java",
+    ".rb",
+    ".php",
+    ".yml",
+    ".yaml",
+    ".json",
+    ".env",
+    ".conf",
+    ".cfg",
+    ".ini",
+    ".toml",
+    ".sh",
+    ".bash"
+  ],
+  "exclude_dirs": [
+    ".git",
+    "node_modules",
+    "venv",
+    ".venv",
+    "__pycache__",
+    ".mypy_cache",
+    "dist",
+    "build"
+  ]
+}

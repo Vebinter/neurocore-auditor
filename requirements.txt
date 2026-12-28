@@ -1,0 +1,17 @@
+# NeuroCore DevSecOps Auditor - Dependencies
+# Installation: pip install -r requirements.txt
+
+# Core dependencies
+fastapi>=0.100.0
+uvicorn>=0.23.0
+requests>=2.31.0
+pydantic>=2.0.0
+rich>=13.0.0
+
+# Optional: for AI analysis (uncomment if needed)
+# ollama>=0.1.0
+
+# Development (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# mypy>=1.0.0
