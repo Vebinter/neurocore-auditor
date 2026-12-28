@@ -14,7 +14,7 @@ NeuroCore Auditor — это коробочное решение для лока
 - 🔍 **Secret Scanner** — находит захардкоженные пароли, API-ключи, токены, приватные ключи
 - 🐳 **Dockerfile Auditor** — проверяет Dockerfile на небезопасные настройки
 - 🌐 **Nginx Auditor** — проверяет конфигурацию Nginx на уязвимости
-- 🐍 **Python AST Auditor** — глубокий анализ синтаксического дерева (`eval`, `exec`, `pickle`, `yaml.load`, `shell=True`)
+- 🐍 **Python AST Auditor** — глубокий анализ синтаксического дерева (9 правил `PY-001` — `PY-009`: `eval`, `exec`, `pickle`, `yaml.load`, `os.system`, `shell=True`, SQLi в `execute()`, `MD5/SHA1`, `SSL verify=False`)
 - 🤖 **AI Analysis** (опционально) — локальная LLM (Ollama) для анализа находок
 - 🔒 **100% локально** — никаких облаков, никаких утечек
 
