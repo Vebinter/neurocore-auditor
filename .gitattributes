@@ -1,0 +1,10 @@
+# Шифруем все файлы в security/
+security/** filter=git-crypt diff=git-crypt
+
+# Шифруем конфигурационные файлы
+*.key filter=git-crypt diff=git-crypt
+*.pem filter=git-crypt diff=git-crypt
+*.env filter=git-crypt diff=git-crypt
+
+# Шифруем документацию с чувствительной информацией
+docs/internal/** filter=git-crypt diff=git-crypt
