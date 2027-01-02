@@ -56,3 +56,33 @@ docker-compose.override.yml
 *.backup
 *.bak
 *.backup-*
+finance/bki/
+*.pdf
+*.doc
+*.docx
+
+# Персональные данные
+finance/
+legal/
+documents/
+*.pdf
+*.doc
+*.docx
+*.zip
+*.asc
+*.sig
+
+# GPG ключи
+*.gpg
+*.key
+*.pem
+
+# История и логи
+.history
+*.log
+*.txt
+
+# Резервные копии
+*.bak
+*.backup
+*~
